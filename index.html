@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de Compatibilidad Cognitiva-Emocional</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 
+                0 25px 70px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #7c3aed);
+            animation: border-glow 3s infinite;
+        }
+
+        @keyframes border-glow {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* PANTALLA INICIAL */
+        #screen1 {
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .logo {
+            font-size: 52px;
+            margin-bottom: 30px;
+            color: #8b5cf6;
+            filter: drop-shadow(0 0 25px rgba(139, 92, 246, 0.4));
+            animation: logo-float 4s ease-in-out infinite;
+        }
+
+        @keyframes logo-float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+        }
+
+        h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #94a3b8;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .disclaimer {
+            font-size: 0.9em;
+            color: #64748b;
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        /* PANTALLA DE PREGUNTAS */
+        .question-screen {
+            display: none;
+        }
+
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(100, 116, 139, 0.3);
+        }
+
+        .progress-text {
+            font-size: 0.9em;
+            color: #8b5cf6;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-bar {
+            width: 60%;
+            height: 8px;
+            background: rgba(100, 116, 139, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent);
+            animation: progress-shimmer 2s infinite;
+        }
+
+        @keyframes progress-shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .question-container {
+            margin: 40px 0;
+        }
+
+        .question-number {
+            font-size: 0.9em;
+            color: #8b5cf6;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 1.6em;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 40px;
+            line-height: 1.4;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .options-container {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: rgba(51, 65, 85, 0.7);
+            border: 2px solid rgba(100, 116, 139, 0.3);
+            border-radius: 16px;
+            padding: 22px 25px;
+            color: #e2e8f0;
+            font-size: 1.1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        .option-btn:hover {
+            background: rgba(71, 85, 105, 0.9);
+            border-color: rgba(139, 92, 246, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .option-btn.selected {
+            background: rgba(79, 70, 229, 0.2);
+            border-color: #6366f1;
+            box-shadow: 
+                0 0 0 3px rgba(99, 102, 241, 0.15),
+                0 8px 25px rgba(99, 102, 241, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.1), 
+                transparent);
+            transition: left 0.6s;
+        }
+
+        .option-btn:hover::before {
+            left: 100%;
+        }
+
+        /* PANTALLA DE PROCESAMIENTO */
+        #processing {
+            text-align: center;
+            display: none;
+        }
+
+        .processing-icon {
+            font-size: 68px;
+            margin-bottom: 30px;
+            color: #8b5cf6;
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.3));
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 0.7; 
+                transform: scale(1) rotate(0deg); 
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1.1) rotate(5deg); 
+            }
+        }
+
+        .processing-text {
+            font-size: 2.1em;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .status-messages {
+            margin-top: 40px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            opacity: 0;
+            animation: fadeInStatus 0.8s forwards;
+        }
+
+        @keyframes fadeInStatus {
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+            from { 
+                opacity: 0; 
+                transform: translateX(-20px); 
+            }
+        }
+
+        .status-check {
+            color: #10b981;
+            font-size: 1.5em;
+            filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.3));
+        }
+
+        .status-text {
+            font-size: 1.2em;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        /* PANTALLA FINAL */
+        #results {
+            text-align: center;
+            display: none;
+        }
+
+        .results-icon {
+            font-size: 68px;
+            margin-bottom: 30px;
+            color: #10b981;
+            animation: icon-float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.3));
+        }
+
+        @keyframes icon-float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .results-title {
+            font-size: 2.6em;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .compatibility-score {
+            font-size: 5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 30px 0;
+            text-shadow: 0 0 40px rgba(139, 92, 246, 0.4);
+            animation: score-glow 2s infinite alternate;
+        }
+
+        @keyframes score-glow {
+            from { text-shadow: 0 0 30px rgba(139, 92, 246, 0.3); }
+            to { text-shadow: 0 0 50px rgba(139, 92, 246, 0.6); }
+        }
+
+        .results-description {
+            font-size: 1.2em;
+            color: #94a3b8;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .reveal-text {
+            font-size: 1.3em;
+            color: #e2e8f0;
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 20px;
+            border-left: 5px solid #8b5cf6;
+            line-height: 1.6;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .reveal-text::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+        }
+
+        /* BOTONES */
+        .btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            padding: 20px 45px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 12px 35px rgba(99, 102, 241, 0.4),
+                0 0 20px rgba(139, 92, 246, 0.2);
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 
+                0 18px 45px rgba(99, 102, 241, 0.5),
+                0 0 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            transition: left 0.7s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .next-btn {
+            margin-top: 40px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        /* ANIMACIONES */
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) scale(0.95); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .visible {
+            display: block;
+            animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* EFECTOS ESPECIALES */
+        .sparkle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            .question-text {
+                font-size: 1.4em;
+            }
+            
+            .compatibility-score {
+                font-size: 4em;
+            }
+            
+            .progress-bar {
+                width: 50%;
+            }
+            
+            .option-btn {
+                padding: 18px 20px;
+                font-size: 1em;
+            }
+            
+            .btn {
+                padding: 18px 35px;
+                font-size: 1.1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.9em;
+            }
+            
+            .question-text {
+                font-size: 1.3em;
+            }
+            
+            .compatibility-score {
+                font-size: 3.2em;
+            }
+            
+            .btn {
+                padding: 16px 30px;
+                font-size: 1em;
+                width: 100%;
+            }
+            
+            .progress-bar {
+                width: 40%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- PANTALLA 1: INICIO -->
+        <div id="screen1" class="visible">
+            <div class="logo">🧠</div>
+            <h1>Evaluación de Compatibilidad<br>Cognitiva-Emocional</h1>
+            <p class="subtitle">
+                Un análisis científico diseñado para evaluar patrones de pensamiento, 
+                gestión emocional y procesos de toma de decisiones.
+            </p>
+            <p class="subtitle" style="color: #64748b; font-size: 1em; margin-top: 30px;">
+                ⚠️ Este sistema evalúa dimensiones fundamentales de la interacción humana.<br>
+                Responde con total sinceridad para obtener resultados precisos.
+            </p>
+            <button class="btn" onclick="startTest()">Iniciar Evaluación</button>
+            <p class="disclaimer">
+                Sistema v3.2 | Procesamiento en tiempo real | Datos anónimos
+            </p>
+        </div>
+
+        <!-- PREGUNTA 1 -->
+        <div id="question1" class="question-screen">
+            <div class="progress-container">
+                <div class="progress-text">PREGUNTA 1 DE 6</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress1"></div>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-number">Gestión del Estrés</div>
+                <div class="question-text">
+                    En un escenario con múltiples plazos ajustados y responsabilidades simultáneas, 
+                    ¿cuál es tu mecanismo de afrontamiento principal?
+                </div>
+                
+                <div class="options-container">
+                    <button class="option-btn" onclick="selectOption(1, 1)">
+                        Establezco un sistema de prioridades claro y avanzo metódicamente
+                    </button>
+                    <button class="option-btn" onclick="selectOption(1, 2)">
+                        Busco apoyo colaborativo y distribuyo tareas cuando es posible
+                    </button>
+                    <button class="option-btn" onclick="selectOption(1, 3)">
+                        Me concentro en una tarea hasta completarla, evitando multitarea
+                    </button>
+                    <button class="option-btn" onclick="selectOption(1, 4)">
+                        Evaluo todas las variables antes de decidir la estrategia óptima
+                    </button>
+                </div>
+            </div>
+            
+            <button class="btn next-btn" onclick="nextQuestion(2)" disabled id="next1">
+                Continuar →
+            </button>
+        </div>
+
+        <!-- PREGUNTA 2 -->
+        <div id="question2" class="question-screen">
+            <div class="progress-container">
+                <div class="progress-text">PREGUNTA 2 DE 6</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress2"></div>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-number">Toma de Decisiones</div>
+                <div class="question-text">
+                    Al enfrentar decisiones con impacto significativo en otras personas, 
+                    ¿qué factor tiene mayor peso en tu proceso deliberativo?
+                </div>
+                
+                <div class="options-container">
+                    <button class="option-btn" onclick="selectOption(2, 1)">
+                        Datos objetivos, análisis cuantitativos y evidencia empírica
+                    </button>
+                    <button class="option-btn" onclick="selectOption(2, 2)">
+                        Impacto emocional y bienestar psicológico de los involucrados
+                    </button>
+                    <button class="option-btn" onclick="selectOption(2, 3)">
+                        Coherencia con principios éticos y valores personales fundamentales
+                    </button>
+                    <button class="option-btn" onclick="selectOption(2, 4)">
+                        Equilibrio entre consideraciones prácticas y humanas
+                    </button>
+                </div>
+            </div>
+            
+            <button class="btn next-btn" onclick="nextQuestion(3)" disabled id="next2">
+                Continuar →
+            </button>
+        </div>
+
+        <!-- PREGUNTA 3 -->
+        <div id="question3" class="question-screen">
+            <div class="progress-container">
+                <div class="progress-text">PREGUNTA 3 DE 6</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress3"></div>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-number">Comunicación Interpersonal</div>
+                <div class="question-text">
+                    Durante conversaciones donde existen perspectivas divergentes, 
+                    ¿cuál es tu estrategia comunicativa predominante?
+                </div>
+                
+                <div class="options-container">
+                    <button class="option-btn" onclick="selectOption(3, 1)">
+                        Escucha activa completa antes de formular respuesta
+                    </button>
+                    <button class="option-btn" onclick="selectOption(3, 2)">
+                        Expresión clara pero receptiva, manteniendo diálogo abierto
+                    </button>
+                    <button class="option-btn" onclick="selectOption(3, 3)">
+                        Identificación de puntos comunes antes de abordar divergencias
+                    </button>
+                    <button class="option-btn" onclick="selectOption(3, 4)">
+                        Mantenimiento de tono respetuoso independientemente del desacuerdo
+                    </button>
+                </div>
+            </div>
+            
+            <button class="btn next-btn" onclick="nextQuestion(4)" disabled id="next3">
+                Continuar →
+            </button>
+        </div>
+
+        <!-- PREGUNTA 4 -->
+        <div id="question4" class="question-screen">
+            <div class="progress-container">
+                <div class="progress-text">PREGUNTA 4 DE 6</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress4"></div>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-number">Valores Fundamentales</div>
+                <div class="question-text">
+                    En el contexto de relaciones interpersonales significativas, 
+                    ¿qué principio consideras no negociable?
+                </div>
+                
+                <div class="options-container">
+                    <button class="option-btn" onclick="selectOption(4, 1)">
+                        Transparencia absoluta y honestidad en la comunicación
+                    </button>
+                    <button class="option-btn" onclick="selectOption(4, 2)">
+                        Apoyo incondicional durante períodos de dificultad
+                    </button>
+                    <button class="option-btn" onclick="selectOption(4, 3)">
+                        Respeto a la individualidad y espacio para crecimiento
+                    </button>
+                    <button class="option-btn" onclick="selectOption(4, 4)">
+                        Capacidad de comprender experiencias y emociones ajenas
+                    </button>
+                </div>
+            </div>
+            
+            <button class="btn next-btn" onclick="nextQuestion(5)" disabled id="next4">
+                Continuar →
+            </button>
+        </div>
+
+        <!-- PREGUNTA 5 -->
+        <div id="question5" class="question-screen">
+            <div class="progress-container">
+                <div class="progress-text">PREGUNTA 5 DE 6</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress5"></div>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-number">Regulación Emocional</div>
+                <div class="question-text">
+                    Ante la experiencia de emociones intensas como frustración o decepción, 
+                    ¿cuál es tu patrón de procesamiento característico?
+                </div>
+                
+                <div class="options-container">
+                    <button class="option-btn" onclick="selectOption(5, 1)">
+                        Procesamiento interno mediante reflexión y análisis causal
+                    </button>
+                    <button class="option-btn" onclick="selectOption(5, 2)">
+                        Externalización mediante diálogo con redes de apoyo
+                    </button>
+                    <button class="option-btn" onclick="selectOption(5, 3)">
+                        Canalización hacia actividades productivas o creativas
+                    </button>
+                    <button class="option-btn" onclick="selectOption(5, 4)">
+                        Aceptación emocional sin juicio y permitirse experimentar
+                    </button>
+                </div>
+            </div>
+            
+            <button class="btn next-btn" onclick="nextQuestion(6)" disabled id="next5">
+                Continuar →
+            </button>
+        </div>
+
+        <!-- PREGUNTA 6 -->
+        <div id="question6" class="question-screen">
+            <div class="progress-container">
+                <div class="progress-text">PREGUNTA 6 DE 6</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress6"></div>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-number">Perspectiva Temporal</div>
+                <div class="question-text">
+                    Al proyectar tu desarrollo personal en horizontes temporales extendidos, 
+                    ¿qué dimensión priorizas como fundamental?
+                </div>
+                
+                <div class="options-container">
+                    <button class="option-btn" onclick="selectOption(6, 1)">
+                        Avance profesional y consecución de objetivos laborales
+                    </button>
+                    <button class="option-btn" onclick="selectOption(6, 2)">
+                        Profundización de vínculos interpersonales significativos
+                    </button>
+                    <button class="option-btn" onclick="selectOption(6, 3)">
+                        Bienestar psicológico y equilibrio vida-trabajo
+                    </button>
+                    <button class="option-btn" onclick="selectOption(6, 4)">
+                        Contribución positiva a contextos sociales más amplios
+                    </button>
+                </div>
+            </div>
+            
+            <button class="btn next-btn" onclick="showProcessing()" disabled id="next6">
+                Finalizar Evaluación
+            </button>
+        </div>
+
+        <!-- PANTALLA DE PROCESAMIENTO -->
+        <div id="processing">
+            <div class="processing-icon">⚙️</div>
+            <div class="processing-text">Procesamiento en curso...</div>
+            
+            <div class="status-messages">
+                <div class="status-item" id="status1">
+                    <span class="status-check">✓</span>
+                    <span class="status-text">Analizando patrones cognitivos...</span>
+                </div>
+                <div class="status-item" id="status2" style="animation-delay: 1s;">
+                    <span class="status-check">✓</span>
+                    <span class="status-text">Evaluando dimensiones emocionales...</span>
+                </div>
+                <div class="status-item" id="status3" style="animation-delay: 2s;">
+                    <span class="status-check">✓</span>
+                    <span class="status-text">Detectando coincidencias significativas...</span>
+                </div>
+                <div class="status-item" id="status4" style="animation-delay: 3s;">
+                    <span class="status-check">✓</span>
+                    <span class="status-text">Generando informe de compatibilidad...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA DE RESULTADOS -->
+        <div id="results">
+            <div class="results-icon">📊</div>
+            <h1 class="results-title">Evaluación Finalizada</h1>
+            
+            <div class="compatibility-score" id="finalScore">88%</div>
+            
+            <div class="results-description">
+                <p><strong>Nivel de compatibilidad: Significativamente Elevado</strong></p>
+                <p>El análisis identifica patrones coherentes de pensamiento, 
+                regulación emocional equilibrada y valores alineados con la 
+                construcción de dinámicas interpersonales saludables.</p>
+            </div>
+            
+            <div class="reveal-text">
+                🔍 <strong>Nota del sistema de análisis:</strong><br><br>
+                
+                Esta evaluación constituye la fase inicial de un protocolo 
+                de diagnóstico más comprehensivo. Los datos recopilados han 
+                sido procesados por nuestro sistema de análisis avanzado.<br><br>
+                
+                <em>"Los patrones detectados indican niveles de compatibilidad 
+                que merecen exploración mediante metodologías especializadas."</em>
+            </div>
+            
+            <p style="color: #94a3b8; margin: 40px 0; font-size: 1.1em; line-height: 1.6;">
+                Para acceder al informe diagnóstico completo<br>
+                y visualizar los resultados mediante nuestra plataforma avanzada...
+            </p>
+            
+            <!-- ENLACE A TU PÁGINA EPICA -->
+            <a href="https://rubenadriel07.github.io/Angela-Blanquita/" class="btn" id="finalBtn" target="_blank">
+                🔗 Acceder al Diagnóstico Completo
+            </a>
+            
+            <p style="color: #64748b; margin-top: 40px; font-size: 0.9em; font-style: italic;">
+                Sistema de Diagnóstico Avanzado v4.2 | Protocolo de evaluación cognitivo-emocional
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Variables del test
+        let answers = {};
+        let currentQuestion = 1;
+        const totalQuestions = 6;
+
+        // Efectos visuales
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            document.body.appendChild(sparkle);
+            
+            // Animación
+            sparkle.animate([
+                { opacity: 0, transform: 'scale(0) rotate(0deg)' },
+                { opacity: 1, transform: 'scale(1) rotate(180deg)' },
+                { opacity: 0, transform: 'scale(0) rotate(360deg)' }
+            ], {
+                duration: 800,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+            });
+            
+            // Eliminar después
+            setTimeout(() => sparkle.remove(), 800);
+        }
+
+        // Iniciar el test
+        function startTest() {
+            document.getElementById('screen1').classList.remove('visible');
+            document.getElementById('screen1').classList.add('hidden');
+            
+            document.getElementById('question1').classList.remove('question-screen');
+            document.getElementById('question1').classList.add('visible');
+            
+            updateProgress(1);
+            
+            // Efecto al comenzar
+            createSparkle(window.innerWidth / 2, window.innerHeight / 2);
+        }
+
+        // Seleccionar una opción
+        function selectOption(questionNum, optionNum) {
+            // Efecto visual
+            createSparkle(event.clientX, event.clientY);
+            
+            // Remover selección anterior
+            const questionDiv = document.getElementById(`question${questionNum}`);
+            const buttons = questionDiv.querySelectorAll('.option-btn');
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            
+            // Seleccionar nueva opción
+            event.target.classList.add('selected');
+            
+            // Guardar respuesta
+            answers[questionNum] = optionNum;
+            
+            // Habilitar botón siguiente
+            const nextBtn = document.getElementById(`next${questionNum}`);
+            nextBtn.disabled = false;
+            nextBtn.style.animation = 'none';
+            setTimeout(() => {
+                nextBtn.style.animation = 'pulse 2s infinite';
+            }, 10);
+        }
+
+        // Ir a la siguiente pregunta
+        function nextQuestion(nextNum) {
+            // Efecto de transición
+            createSparkle(window.innerWidth / 2, window.innerHeight / 2);
+            
+            // Ocultar pregunta actual
+            const current = document.getElementById(`question${currentQuestion}`);
+            current.classList.remove('visible');
+            current.classList.add('question-screen');
+            
+            // Mostrar siguiente pregunta
+            setTimeout(() => {
+                const next = document.getElementById(`question${nextNum}`);
+                next.classList.remove('question-screen');
+                next.classList.add('visible');
+                
+                currentQuestion = nextNum;
+                updateProgress(nextNum);
+                
+                // Scroll suave al inicio
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300);
+        }
+
+        // Actualizar barra de progreso
+        function updateProgress(questionNum) {
+            const progressPercentage = ((questionNum - 1) / totalQuestions) * 100;
+            
+            // Actualizar todas las barras de progreso
+            for (let i = 1; i <= totalQuestions; i++) {
+                const progressBar = document.getElementById(`progress${i}`);
+                if (progressBar) {
+                    if (i <= questionNum) {
+                        progressBar.style.width = `${(i / totalQuestions) * 100}%`;
+                    }
+                }
+            }
+        }
+
+        // Mostrar pantalla de procesamiento
+        function showProcessing() {
+            // Efecto final
+            for(let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    createSparkle(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight
+                    );
+                }, i * 100);
+            }
+            
+            // Ocultar última pregunta
+            document.getElementById(`question${currentQuestion}`).classList.remove('visible');
+            document.getElementById(`question${currentQuestion}`).classList.add('question-screen');
+            
+            // Mostrar pantalla de procesamiento
+            setTimeout(() => {
+                document.getElementById('processing').style.display = 'block';
+                document.getElementById('processing').classList.add('visible');
+                
+                // Mostrar mensajes de estado con delay
+                setTimeout(() => {
+                    document.getElementById('status1').style.display = 'flex';
+                }, 500);
+                
+                setTimeout(() => {
+                    document.getElementById('status2').style.display = 'flex';
+                }, 1500);
+                
+                setTimeout(() => {
+                    document.getElementById('status3').style.display = 'flex';
+                }, 2500);
+                
+                setTimeout(() => {
+                    document.getElementById('status4').style.display = 'flex';
+                }, 3500);
+                
+                // Calcular puntuación y mostrar resultados
+                setTimeout(showResults, 4500);
+            }, 500);
+        }
+
+        // Mostrar resultados finales
+        function showResults() {
+            // Calcular puntuación
+            let score = calculateScore();
+            
+            // Ocultar procesamiento
+            document.getElementById('processing').classList.remove('visible');
+            document.getElementById('processing').style.display = 'none';
+            
+            // Mostrar resultados con efecto
+            setTimeout(() => {
+                document.getElementById('results').style.display = 'block';
+                document.getElementById('results').classList.add('visible');
+                
+                // Animación del score
+                animateScore(score);
+                
+                // Efectos de celebración
+                setTimeout(() => {
+                    for(let i = 0; i < 20; i++) {
+                        setTimeout(() => {
+                            createSparkle(
+                                Math.random() * window.innerWidth,
+                                Math.random() * window.innerHeight
+                            );
+                        }, i * 150);
+                    }
+                }, 1000);
+                
+                // Scroll suave
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300);
+        }
+
+        // Calcular puntuación
+        function calculateScore() {
+            // Base score entre 85% y 92%
+            let baseScore = 85 + Math.floor(Math.random() * 8);
+            
+            // Pequeño ajuste basado en respuestas (sutil)
+            const answerCount = Object.keys(answers).length;
+            if (answerCount > 0) {
+                let sum = 0;
+                for (let key in answers) {
+                    sum += answers[key];
+                }
+                const average = sum / answerCount;
+                
+                // Ajuste mínimo para mantener la sorpresa
+                if (average > 2) {
+                    baseScore += 2;
+                }
+            }
+            
+            return Math.min(92, baseScore);
+        }
+
+        // Animación del score
+        function animateScore(finalScore) {
+            let currentScore = 0;
+            const scoreElement = document.getElementById('finalScore');
+            const increment = finalScore / 40;
+            
+            const timer = setInterval(() => {
+                currentScore += increment;
+                if (currentScore >= finalScore) {
+                    currentScore = finalScore;
+                    clearInterval(timer);
+                    
+                    // Efecto final
+                    scoreElement.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        scoreElement.style.transform = 'scale(1)';
+                    }, 200);
+                }
+                scoreElement.textContent = Math.round(currentScore) + '%';
+            }, 30);
+        }
+
+        // Inicializar efectos al hacer clic en botones
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.btn, .option-btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    createSparkle(e.clientX, e.clientY);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
